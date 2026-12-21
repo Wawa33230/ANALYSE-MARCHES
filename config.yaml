@@ -263,6 +263,64 @@ scoring:
     - immobiliere 3f
     - "3f residences"
     - action logement
+    # ---- Secteurs prioritaires (ajout dec. 2026) : principaux bailleurs sociaux ----
+    # Ils recoivent le bonus "client connu" ET sont recherches PAR LEUR NOM sur le
+    # BOAMP a chaque passage (meme si le titre du marche n'a aucun mot-cle cible).
+    # -- Bretagne --
+    - neotoa
+    - armorique habitat
+    - emeraude habitation
+    - habitation familiale
+    - bretagne sud habitat
+    - finistere habitat
+    - terre et baie habitat
+    - lorient habitat
+    # -- Cote d'Azur / PACA --
+    - logirem
+    - unicil
+    - nouveau logis azur
+    - var habitat
+    - terres du sud habitat
+    - famille et provence
+    - sogima
+    - marseille habitat
+    - cdc habitat
+    # -- Savoie / Haute-Savoie --
+    - cristal habitat
+    - savoisienne habitat
+    - val savoie habitat
+    - halpades
+    - semcoda
+    - opac de la savoie
+    # -- Paris / Ile-de-France --
+    - paris habitat
+    - rivp
+    - elogie siemp
+    - icf habitat
+    - seqens
+    - valophis
+    - emmaus habitat
+    - batigere
+    - 1001 vies habitat
+    - domaxis
+    - seine saint denis habitat
+    - hauts de seine habitat
+    # -- Sud-Ouest --
+    - domofrance
+    - aquitanis
+    - gironde habitat
+    - habitat toulouse
+    - toulouse metropole habitat
+    - promologis
+    - patrimoine sa languedocienne
+    - colomiers habitat
+    - haute garonne habitat
+    - pau bearn habitat
+    - office 64
+    - habitat sud atlantic
+    - xl habitat
+    - logevie
+    - tarn habitat
 
   # --- Indices "bailleur social" dans le nom de l'acheteur (bonus unique) ---
   #  Sert aussi a PRESERVER un bailleur dont le nom contient un mot de collectivite

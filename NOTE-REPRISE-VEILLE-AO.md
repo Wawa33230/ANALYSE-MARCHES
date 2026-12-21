@@ -134,3 +134,17 @@ Puis vérifier `data/derniere-execution.txt` et `data/journal-envois.log`.
   Rennes 26-86413, Meuse 26-88986) pour vérifier/ajuster la définition cible.
 
 > Note volontairement limitée à **l'outil de veille marché**.
+
+## 11. Couverture renforcée (nov.–déc. 2026)
+- **TED** : recherche plein texte par mots-clés EN PLUS des CPV (cas raté : Grand Delta
+  Habitat, classé CPV « Travaux de construction »). Mot-clé « adaptabilité » ajouté.
+- **Surveillance renforcée** (`scoring.bailleurs_surveillance`) : jamais écartés par une
+  règle de mots-clés + recherche AWS par nom. Actuellement : 5 OPH bretons.
+- **Secteurs prioritaires de Loyk** : Bretagne, Côte d'Azur/PACA, Savoie/Haute-Savoie,
+  Paris/IDF, Sud-Ouest → ~50 bailleurs ajoutés à `bailleurs_cibles` (100 au total) :
+  bonus « client connu » + recherche BOAMP par nom.
+- **Limite structurelle (à rappeler)** : les MAPA publiés uniquement sur un profil acheteur
+  (ex. Aiguillon Construction : 0 avis BOAMP) ne sont visibles QUE via alertes e-mail
+  plateforme (Mégalis Bretagne, Maximilien IDF) ou agrégateurs (francemarches,
+  centraledesmarches) → libellé Gmail « Notifications AO ».
+- `chercher-region.py` : recherche BOAMP ad hoc par département, triée par nb de lots.
