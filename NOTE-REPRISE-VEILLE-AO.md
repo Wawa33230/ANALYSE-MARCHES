@@ -148,3 +148,24 @@ Puis vérifier `data/derniere-execution.txt` et `data/journal-envois.log`.
   plateforme (Mégalis Bretagne, Maximilien IDF) ou agrégateurs (francemarches,
   centraledesmarches) → libellé Gmail « Notifications AO ».
 - `chercher-region.py` : recherche BOAMP ad hoc par département, triée par nb de lots.
+
+## 12. Recherche par NOM de tous les OPH / bailleurs similaires (déc. 2026)
+- **Constat (analyse 5 ans BOAMP des ~44 clients historiques)** : profil = OPH départementaux
+  de départements ruraux / vieillissants, accords-cadres à bons de commande « adaptation »,
+  lots géographiques ; beaucoup publient leurs MAPA **hors BOAMP** (profil acheteur).
+- `scoring.bailleurs_prospects` (≈220 noms) : liste des OPH/ESH/SEM de France, établie à partir
+  des **noms réels d'acheteurs BOAMP** (group_by nomacheteur) + offices connus. Pas de bonus
+  « client connu » ; ils comptent comme « bailleur social » (+15) même sans indice dans le nom
+  (Moselis, Podeliha, Ophea…).
+- `scoring.bailleurs_surveillance` : 5 OPH bretons + clients historiques absents du BOAMP
+  (Domanys, Hamaris, Manche Habitat, Noalis, Simar, Un Toit Pour Tous, Val de Berry…).
+- **BOAMP Requête 3** : clients + prospects, clause précise `nomacheteur like "..."` (tous les
+  mots du terme dans le nom de l'acheteur, accents/casse/tirets indifférents), paquets de 20.
+  Remplace l'ancien `search()` plein texte (trop bruyant). Test 12 mois : 161 acheteurs,
+  1 123 avis, quasi 100 % bailleurs (bruit résiduel : « france loire » → France Travail
+  Centre-Val de Loire ; Semcoda mandataire de collectivités) → écarté par le scoring.
+- **AWS (marches-publics.info)** : recherche par nom de l'acheteur = surveillance **chaque jour**
+  + **roulement** de 45 prospects/jour (liste entière couverte en 5 jours ; les consultations
+  restent ouvertes plusieurs semaines). Max 3 pages/acheteur, pause 0,3 s entre requêtes.
+  Réglable : `scoring.aws_prospects_par_jour` (0 = désactive les prospects sur AWS).
+- Toujours invisible sans alertes e-mail : achatpublic, marchés-sécurisés, Mégalis, Maximilien.

@@ -121,7 +121,10 @@ def score_tender(tender: Tender, scoring_cfg: dict) -> Tender:
 
     # 5) Acheteur = CLIENT DEJA CONNU (ex-apporteur) ? gros bonus +28
     client_connu = _found(scoring_cfg.get("bailleurs_cibles", []), buyer_n)
-    bailleur_social = _found(scoring_cfg.get("indices_bailleur", []), buyer_n)
+    # Bailleur social : indice dans le nom (habitat, oph, hlm...) OU bailleur de la
+    # liste des prospects (certains ont un nom de marque sans indice : Moselis, Podeliha...).
+    bailleur_social = (_found(scoring_cfg.get("indices_bailleur", []), buyer_n)
+                       or _found(scoring_cfg.get("bailleurs_prospects", []), buyer_n))
     if client_connu:
         score += 28
         flags.append("★ client connu")

@@ -16,8 +16,11 @@ d'ajuster l'analyse en quelques minutes.
 
 from __future__ import annotations
 
+import math
 import os
 import re
+import time
+from datetime import date
 from html import unescape
 
 from .base import http_post_form
@@ -76,6 +79,40 @@ def _surveillance_buyers(config) -> list[str]:
     except Exception:  # noqa: BLE001
         sc = {}
     return [str(b).strip() for b in (sc.get("bailleurs_surveillance", []) or []) if str(b).strip()]
+
+
+AWS_PROSPECTS_PAR_JOUR = 45   # nb de bailleurs prospects interroges par nom chaque jour
+MAX_PAGES_ACHETEUR = 3        # un bailleur a rarement plus de 3 pages d'avis en cours
+PAUSE_ACHETEUR = 0.3          # secondes entre deux requetes (ne pas surcharger AWS)
+
+
+def _prospects_du_jour(config) -> list[str]:
+    """Tranche du jour de la liste 'bailleurs_prospects' (roulement) : toute la liste
+    est interrogee en quelques jours, sans faire des centaines de requetes chaque
+    matin. Les consultations restant ouvertes plusieurs semaines, rien n'est rate."""
+    try:
+        sc = config.scoring or {}
+    except Exception:  # noqa: BLE001
+        sc = {}
+    prospects = [str(b).strip() for b in (sc.get("bailleurs_prospects", []) or []) if str(b).strip()]
+    n = int(sc.get("aws_prospects_par_jour", AWS_PROSPECTS_PAR_JOUR) or AWS_PROSPECTS_PAR_JOUR)
+    if not prospects or n <= 0 or len(prospects) <= n:
+        return prospects if n > 0 else []
+    tranches = math.ceil(len(prospects) / n)
+    k = date.today().toordinal() % tranches
+    return prospects[k * n:(k + 1) * n]
+
+
+def _acheteurs_aws(config) -> list[str]:
+    """Bailleurs a chercher par nom sur AWS aujourd'hui : surveillance (chaque jour)
+    + tranche du jour des prospects, sans doublon."""
+    out, vus = [], set()
+    for n in _surveillance_buyers(config) + _prospects_du_jour(config):
+        k = n.lower()
+        if k not in vus:
+            vus.add(k)
+            out.append(n)
+    return out
 
 # Analyse par "cartes" : chaque annonce commence par "Publie le ..." sur le site AWS.
 CARD_SPLIT = re.compile(r"Publi[ée]\s+le", re.IGNORECASE)
@@ -257,8 +294,9 @@ def fetch(config) -> list[Tender]:
     # Recherche PAR NOM D'ACHETEUR pour les bailleurs sous surveillance renforcee :
     # remonte TOUTES leurs consultations en cours (MAPA compris), meme si le titre
     # n'emploie aucun mot-cle cible. Le scoring + l'agent IA font ensuite le tri.
-    for name in _surveillance_buyers(config):
-        for page in range(1, MAX_PAGES + 1):
+    for name in _acheteurs_aws(config):
+        for page in range(1, MAX_PAGES_ACHETEUR + 1):
+            time.sleep(PAUSE_ACHETEUR)
             try:
                 resp = http_post_form(LISTER_URL, _payload_by_buyer(name, page),
                                       headers={"Referer": SEARCH_URL})

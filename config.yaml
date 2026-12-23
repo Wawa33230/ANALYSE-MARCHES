@@ -237,7 +237,7 @@ scoring:
     - haute savoie habitat
     - leman habitat
     - grand delta habitat
-    - in cite
+    - incite
     - ligeris
     - lot habitat
     - manche habitat
@@ -547,6 +547,278 @@ scoring:
     - espacil
     - archipel habitat
     - aiguillon construction
+    # Clients historiques (liste de l'apporteur) qui ne publient (presque) rien au
+    # BOAMP : leurs marches passent par leur profil acheteur -> on interroge AWS
+    # par leur nom chaque jour (analyse BOAMP 5 ans, dec. 2026).
+    - domanys
+    - hamaris
+    - manche habitat
+    - noalis
+    - nove gestion
+    - sa hlm de l'oise
+    - simar
+    - un toit pour tous
+    - val de berry
+    - ozanam
+    - logiouest
+    - oph de l'ariege
+    - agglo de la rochelle
+    - immobiliere rhone alpes
+    - est ensemble habitat
+    - ligeris
+    - odhac
+    - incite
+    - mesolia
+
+  # --- BAILLEURS PROSPECTS (tous les OPH / bailleurs sociaux similaires, France) ---
+  #  Meme profil que tes clients historiques : offices departementaux et bailleurs
+  #  qui publient leurs marches d'adaptation (souvent en MAPA). Pour eux :
+  #   - recherche PAR NOM sur le BOAMP a chaque passage ;
+  #   - recherche PAR NOM sur AWS (marches-publics.info), par roulement : une partie
+  #     de la liste chaque jour (tout est couvert en quelques jours, sans surcharger) ;
+  #   - bonus "bailleur social" (PAS "client connu" : reserve a tes vrais clients).
+  #  Un terme = les mots qui doivent tous figurer dans le nom de l'acheteur (ordre et
+  #  accents indifferents). Toujours inclure un mot "bailleur" (habitat, oph, opac,
+  #  hlm, logement...) sauf nom de marque unique, pour ne pas capter une commune.
+  #  Liste etablie a partir des acheteurs reels du BOAMP (5 ans) + offices
+  #  departementaux connus. A completer librement.
+  bailleurs_prospects:
+    # -- Ile-de-France --
+    - seine ouest habitat
+    - vallee sud habitat
+    - sceaux bourg la reine habitat
+    - nanterre coop habitat
+    - levallois habitat
+    - clamart habitat
+    - hauts de bievre habitat
+    - antin residences
+    - habitat social francais
+    - toit et joie
+    - pantin habitat
+    - oph drancy
+    - oph aubervilliers
+    - oph bobigny
+    - habitat montreuillois
+    - oph villemomble
+    - plaine commune habitat
+    - noisy le sec habitat
+    - creteil habitat
+    - maisons alfort habitat
+    - versailles habitat
+    - residences yvelines essonne
+    - essonne habitat
+    - residences du val d essonne
+    - habitat 77
+    - marne et chantereine habitat
+    - pays de meaux habitat
+    - val du loing habitat
+    - oph coulommiers
+    - confluence habitat
+    - trois moulins habitat
+    - val parisis habitat
+    - vilogia
+    # -- Normandie --
+    - rouen habitat
+    - habitat 76
+    - logeal
+    - sodineuf
+    - quevilly habitat
+    - seine habitat
+    - logement familial de l eure
+    - eure habitat
+    - siloge
+    - mon logement 27
+    - inolya
+    - caen la mer habitat
+    - partelios
+    - presqu ile habitat
+    - hlm coutances granville
+    - cites cherbourgeoises
+    # -- Hauts-de-France --
+    - partenord habitat
+    - lille metropole habitat
+    - habitat du nord
+    - sia habitat
+    - maisons et cites
+    - tisserin habitat
+    - flandre opale habitat
+    - pas de calais habitat
+    - habitat du littoral
+    - opac de l oise
+    - picardie habitat
+    - immobiliere picarde
+    - oph somme
+    - baie de somme habitat
+    - amiens habitat
+    - oph aisne
+    - clesence
+    # -- Grand Est --
+    - reims habitat
+    - foyer remois
+    - plurial novilia
+    - renaissance immobiliere chalonnaise
+    - troyes aube habitat
+    - mon logis
+    - chaumont habitat
+    - oph saint dizier
+    - habitat de st dizier
+    - habitat 08
+    - espace habitat
+    - oph meuse
+    - meurthe et moselle habitat
+    - moselis
+    - metz habitat territoire
+    - sarreguemines confluences habitat
+    - vosgelis
+    - oph epinal
+    - ophea
+    - habitation moderne
+    - foyer moderne de schiltigheim
+    - sedes habitat
+    - obernai habitat
+    - alsace habitat
+    - domial
+    - m2a habitat
+    - centre alsace habitat
+    - saint louis habitat
+    - pole habitat colmar
+    # -- Bourgogne-Franche-Comte --
+    - orvitis
+    - grand dijon habitat
+    - habitat 70
+    - habitat 25
+    - grand besancon habitat
+    - neolia
+    - oph du jura
+    - territoire habitat
+    - nievre habitat
+    - opac saone et loire
+    - macon habitat
+    # -- Centre-Val de Loire --
+    - terres de loire habitat
+    - loir et cher logement
+    - val touraine habitat
+    - touraine logement
+    - tours habitat
+    - opac 36
+    - scalis
+    - jacques coeur habitat
+    - residences de l orleanais
+    - logem loiret
+    - valloire habitat
+    - habitat eurelien
+    - habitat drouais
+    - nogent perche habitat
+    - chartres metropole habitat
+    # -- Pays de la Loire --
+    - habitat 44
+    - nantes metropole habitat
+    - atlantique habitations
+    - nantaise d habitations
+    - harmonie habitat
+    - silene habitat
+    - maine et loire habitat
+    - angers loire habitat
+    - podeliha
+    - saumur habitat
+    - sarthe habitat
+    - le mans metropole habitat
+    - mancelle d habitation
+    - mayenne habitat
+    - meduane habitat
+    - vendee habitat
+    - vendee logement
+    # -- Bretagne (complements) --
+    - fougeres habitat
+    - sa hlm les foyers
+    - terres d armor habitat
+    - guingamp habitat
+    - opac de quimper
+    - vannes golfe habitat
+    - lannion tregor habitat
+    # -- Nouvelle-Aquitaine --
+    - habitat de la vienne
+    - ekidom
+    - deux sevres habitat
+    - habitat sud deux sevres
+    - logelia
+    - habitat 17
+    - habitat de la charente maritime
+    - semis
+    - limoges habitat
+    - saint junien habitat
+    - brive habitat
+    - habitat de la creuse
+    - habitalys
+    - agen habitat
+    - comite ouvrier du logement
+    # -- Occitanie --
+    - habitat haute garonne
+    - habitat hte garonne
+    - cite des jardins
+    - les chalets
+    - oph 65
+    - habitat htes pyrenees
+    - oph 66
+    - oph pyrenees orientales
+    - roussillon habitat
+    - habitat de l aude
+    - alogea
+    - rodez agglo habitat
+    - tarn et garonne habitat
+    - oph castres mazamet
+    - oph du gers
+    - sag hlm du gers
+    - lozere habitations
+    - habitat du gard
+    - logis cevenols
+    - acm oph
+    - acm habitat
+    - herault logement
+    - fdi habitat
+    - sete thau habitat
+    # -- Auvergne-Rhone-Alpes --
+    - ophis
+    - auvergne habitat
+    - logidome
+    - cantal habitat
+    - opac 43
+    - evolea
+    - moulins habitat
+    - vichy habitat
+    - dynacite
+    - bourg habitat
+    - loire habitat
+    - habitat et metropole
+    - opheor
+    - opac du rhone
+    - lyon metropole habitat
+    - grand lyon habitat
+    - est metropole habitat
+    - alliade habitat
+    - sacvl
+    - alpes isere habitat
+    - isere habitat
+    - grenoble habitat
+    - actis
+    - pluralis
+    - societe dauphinoise pour l habitat
+    - drome amenagement habitat
+    - valence romans habitat
+    - habitat dauphinois
+    - montelimar agglomeration habitat
+    - ardeche habitat
+    - rhone saone habitat
+    # -- PACA (complements) --
+    - habitat 06
+    - oph cannes pays de lerins
+    - habitations de haute provence
+    - oph 05
+    - mistral habitat
+    - ouest provence habitat
+    # -- Corse --
+    - oph pays ajaccien
+    - habitat haute corse
 
   # --- Seuils de categorisation (sur le score final, de 0 a 100) ---
   seuil_prioritaire: 55      # >= 55  => CIBLE PRIORITAIRE (vert)

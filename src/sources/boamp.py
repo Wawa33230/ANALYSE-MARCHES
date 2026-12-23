@@ -32,6 +32,19 @@ def _build_search_clause(keywords: list[str]) -> str:
     return "(" + " or ".join(parts) + ")"
 
 
+def _build_buyer_clause(names: list[str]) -> str:
+    """Clause ODSQL PRECISE sur le nom de l'acheteur : nomacheteur like "a b" or ...
+    'like' exige que TOUS les mots du terme figurent dans le nom de l'acheteur
+    (ordre, accents, majuscules et tirets indifferents). Bien plus precis que
+    search(), qui cherche dans tout l'avis et ramene enormement de bruit."""
+    parts = []
+    for n in names:
+        n = str(n or "").replace('"', "").strip()
+        if n:
+            parts.append(f'nomacheteur like "{n}"')
+    return "(" + " or ".join(parts) + ")"
+
+
 def _extract_cpv(record: dict) -> list[str]:
     """Tente d'extraire les codes CPV depuis differents champs possibles."""
     codes: set[str] = set()
@@ -199,22 +212,29 @@ def fetch(config) -> list[Tender]:
                 seen.add(t.id)
                 tenders.append(t)
 
-    # Requete 3 : par NOM DE BAILLEUR CONNU (clients de l'ex-apporteur). Sans filtre
-    #             geographique : on veut TOUS leurs marches en cours, ou qu'ils soient.
-    bailleurs = scoring.get("bailleurs_cibles", [])
-    if bailleurs:
-        print("      bailleurs connus : recherche par nom...", end="\r", flush=True)
-        # On decoupe en paquets de 25 pour ne pas faire une clause demesuree
-        for i in range(0, len(bailleurs), 25):
-            lot = bailleurs[i:i + 25]
-            where3 = _build_search_clause(lot) + date_clause
+    # Requete 3 : PAR NOM DE BAILLEUR (clients connus + prospects : OPH et bailleurs
+    #             similaires). Sans filtre geographique : on veut TOUS leurs marches
+    #             en cours, ou qu'ils soient, meme sans mot-cle cible dans l'objet.
+    noms, vus = [], set()
+    for n in (list(scoring.get("bailleurs_cibles", []) or [])
+              + list(scoring.get("bailleurs_prospects", []) or [])):
+        k = str(n or "").strip().lower()
+        if k and k not in vus:
+            vus.add(k)
+            noms.append(n)
+    if noms:
+        print(f"      bailleurs ({len(noms)}) : recherche par nom...", end="\r", flush=True)
+        # Paquets de 20 noms pour garder des clauses de taille raisonnable
+        for i in range(0, len(noms), 20):
+            lot = noms[i:i + 20]
+            where3 = _build_buyer_clause(lot) + date_clause
             try:
-                for t in _fetch_where(where3, max_records=400):
+                for t in _fetch_where(where3, max_records=1000):
                     if t.id not in seen:
                         seen.add(t.id)
                         tenders.append(t)
             except Exception:
                 continue
-        print("      bailleurs connus : termine.                     ")
+        print(f"      bailleurs ({len(noms)}) : termine.                     ")
 
     return tenders
