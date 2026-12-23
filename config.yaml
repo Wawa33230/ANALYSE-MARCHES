@@ -216,6 +216,7 @@ scoring:
     - sem4v              # client (marche cible 2026 publie hors BOAMP, sur AWS)
     - habitat com aggl pays lorie        # = Lorient Habitat (libelle tronque au BOAMP)
     - habitat saint malo agglomeration   # = Emeraude Habitation (nom juridique)
+    - arkea habitat                      # = Armorique Habitat ? (nom affiche sur demandelogement29.fr, meme siege)
     - "13 habitat"
     - clairsienne
     - immobiliere rhone alpes
@@ -742,6 +743,7 @@ scoring:
     - lb habitat
     - logis breton
     - adoma
+    - hlm rance                          # SA d'HLM La Rance (Saint-Malo)
     - vannes golfe habitat
     - lannion tregor habitat
     # -- Nouvelle-Aquitaine --
