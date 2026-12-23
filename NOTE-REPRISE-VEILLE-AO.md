@@ -177,8 +177,9 @@ Puis vérifier `data/derniere-execution.txt` et `data/journal-envois.log`.
 - **Petits mots ignorés** dans les noms d'acheteurs (`scoring.nom_cle` : de, la, et, &…) pour
   la clause BOAMP ET le scoring (`_found_acheteur`) : « OPAC de la Savoie » == « OPAC SAVOIE »
   (avant : OPAC SAVOIE n'était pas reconnu client connu).
-- SEM4V en `bailleurs_surveillance` (AWS chaque jour). Roulement AWS : 60 prospects/jour
-  (≈290 prospects → cycle de 5 jours).
+- SEM4V = **client connu** (`bailleurs_cibles`, demande utilisateur 23/12/2026), pas en surveillance.
+  Roulement AWS = clients connus + prospects (≈394 noms), 80/jour → cycle de 5 jours
+  (avant, les clients connus n'étaient PAS cherchés par nom sur AWS).
 - Pas de liste nominative dans les données publiques RPLS (anonymisées) : la source de
   référence pour les OPH est l'annuaire FOPH. Les ESH (≈170) n'ont pas d'annuaire ouvert
   équivalent : couverts via les noms réels d'acheteurs BOAMP.

@@ -81,20 +81,27 @@ def _surveillance_buyers(config) -> list[str]:
     return [str(b).strip() for b in (sc.get("bailleurs_surveillance", []) or []) if str(b).strip()]
 
 
-AWS_PROSPECTS_PAR_JOUR = 60   # nb de bailleurs prospects interroges par nom chaque jour
+AWS_PROSPECTS_PAR_JOUR = 80   # nb de bailleurs (clients + prospects) interroges par nom chaque jour
 MAX_PAGES_ACHETEUR = 3        # un bailleur a rarement plus de 3 pages d'avis en cours
 PAUSE_ACHETEUR = 0.3          # secondes entre deux requetes (ne pas surcharger AWS)
 
 
 def _prospects_du_jour(config) -> list[str]:
-    """Tranche du jour de la liste 'bailleurs_prospects' (roulement) : toute la liste
+    """Tranche du jour des listes 'bailleurs_cibles' + 'bailleurs_prospects' (roulement) : toute la liste
     est interrogee en quelques jours, sans faire des centaines de requetes chaque
     matin. Les consultations restant ouvertes plusieurs semaines, rien n'est rate."""
     try:
         sc = config.scoring or {}
     except Exception:  # noqa: BLE001
         sc = {}
-    prospects = [str(b).strip() for b in (sc.get("bailleurs_prospects", []) or []) if str(b).strip()]
+    # Clients connus + prospects (sans doublon) : les clients aussi publient souvent
+    # leurs MAPA uniquement sur AWS (ex. SEM4V).
+    prospects, vus = [], set()
+    for b in list(sc.get("bailleurs_cibles", []) or []) + list(sc.get("bailleurs_prospects", []) or []):
+        b = str(b).strip()
+        if b and b.lower() not in vus:
+            vus.add(b.lower())
+            prospects.append(b)
     n = int(sc.get("aws_prospects_par_jour", AWS_PROSPECTS_PAR_JOUR) or AWS_PROSPECTS_PAR_JOUR)
     if not prospects or n <= 0 or len(prospects) <= n:
         return prospects if n > 0 else []

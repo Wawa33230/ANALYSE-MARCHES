@@ -213,6 +213,7 @@ scoring:
   #  et le drapeau "client connu". BOAMP recherche aussi directement par ces noms.
   #  (issu de ton fichier Marches.csv - 58 bailleurs, nettoye)
   bailleurs_cibles:
+    - sem4v              # client (marche cible 2026 publie hors BOAMP, sur AWS)
     - "13 habitat"
     - clairsienne
     - immobiliere rhone alpes
@@ -569,7 +570,6 @@ scoring:
     - odhac
     - incite
     - mesolia
-    - sem4v              # marche cible rate en 2026 (publie hors BOAMP)
 
   # --- BAILLEURS PROSPECTS (tous les OPH / bailleurs sociaux similaires, France) ---
   #  Meme profil que tes clients historiques : offices departementaux et bailleurs
