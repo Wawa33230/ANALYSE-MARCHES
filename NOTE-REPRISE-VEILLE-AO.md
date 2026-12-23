@@ -183,3 +183,10 @@ Puis vérifier `data/derniere-execution.txt` et `data/journal-envois.log`.
 - Pas de liste nominative dans les données publiques RPLS (anonymisées) : la source de
   référence pour les OPH est l'annuaire FOPH. Les ESH (≈170) n'ont pas d'annuaire ouvert
   équivalent : couverts via les noms réels d'acheteurs BOAMP.
+- **Bretagne (23/12/2026)** : Lorient Habitat publie au BOAMP sous « OFFICE PUB HABITAT COM
+  AGGL PAYS LORIE » (27 avis/5 ans dont accord-cadre plâtrerie-faïence) et Émeraude Habitation
+  sous « OPH de Saint-Malo Agglomération » → variantes ajoutées aux clients connus. Ajoutés en
+  prospects : SA HLM d'Armorique, Foyer d'Armor / Groupe LB Habitat, Le Logis Breton.
+- **Scoring faïence** : « faïence » compte désormais comme signal métier (avant, un marché
+  « plâtrerie faïence » sans le mot plomberie/sanitaire était écarté d'office). « Carrelage »
+  seul ne compte que chez un bailleur (évite sols d'écoles/gymnases).

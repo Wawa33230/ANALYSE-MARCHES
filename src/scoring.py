@@ -170,6 +170,12 @@ def score_tender(tender: Tender, scoring_cfg: dict) -> Tender:
     has_plumb = has_core or bool(sec_hits) or any(
         w in text for w in ("plomberie", "sanitaire", "salle de bain", "salle d eau")
     )
+    # FAIENCE = revetement mural de salle de bain -> signal metier (on y repond en
+    # variante panneaux). Ex. Lorient Habitat "accord-cadre platrerie faience".
+    # CARRELAGE seul : seulement chez un bailleur (sinon sols d'ecoles, gymnases...).
+    if not has_plumb and (re.search(r"\bfaience", text)
+                          or (re.search(r"\bcarrel", text) and (bailleur_social or client_connu))):
+        has_plumb = True
 
     excluded = False
 

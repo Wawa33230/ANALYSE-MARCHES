@@ -214,6 +214,8 @@ scoring:
   #  (issu de ton fichier Marches.csv - 58 bailleurs, nettoye)
   bailleurs_cibles:
     - sem4v              # client (marche cible 2026 publie hors BOAMP, sur AWS)
+    - habitat com aggl pays lorie        # = Lorient Habitat (libelle tronque au BOAMP)
+    - habitat saint malo agglomeration   # = Emeraude Habitation (nom juridique)
     - "13 habitat"
     - clairsienne
     - immobiliere rhone alpes
@@ -735,6 +737,10 @@ scoring:
     - terres d armor habitat
     - guingamp habitat
     - opac de quimper
+    - hlm armorique
+    - foyer armor
+    - lb habitat
+    - logis breton
     - vannes golfe habitat
     - lannion tregor habitat
     # -- Nouvelle-Aquitaine --
