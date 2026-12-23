@@ -61,6 +61,27 @@ def _found(keywords: Iterable[str], haystack: str) -> list[str]:
     return hits
 
 
+# Petits mots ignores dans les NOMS d'acheteurs : "OPAC de la Savoie" == "OPAC Savoie",
+# "OPAC Saone & Loire" == "opac saone et loire".
+MOTS_VIDES_NOMS = {"de", "la", "le", "les", "du", "des", "l", "d", "et", "en", "sa", "a", "au", "aux"}
+
+
+def nom_cle(text: str) -> str:
+    """Nom d'acheteur normalise sans les petits mots (de, la, et, &...)."""
+    return " ".join(w for w in normalize(text).split() if w not in MOTS_VIDES_NOMS)
+
+
+def _found_acheteur(noms: Iterable[str], buyer: str) -> list[str]:
+    """Comme _found, mais pour des noms de bailleurs : insensible aux petits mots."""
+    b = " " + nom_cle(buyer) + " "
+    hits = []
+    for n in noms or []:
+        k = nom_cle(n)
+        if k and re.search(r"\b" + re.escape(k), b):
+            hits.append(n)
+    return hits
+
+
 def _parse_date(value) -> date | None:
     if not value:
         return None
@@ -120,11 +141,11 @@ def score_tender(tender: Tender, scoring_cfg: dict) -> Tender:
             matched.append(f"CPV {code}")
 
     # 5) Acheteur = CLIENT DEJA CONNU (ex-apporteur) ? gros bonus +28
-    client_connu = _found(scoring_cfg.get("bailleurs_cibles", []), buyer_n)
+    client_connu = _found_acheteur(scoring_cfg.get("bailleurs_cibles", []), tender.buyer or "")
     # Bailleur social : indice dans le nom (habitat, oph, hlm...) OU bailleur de la
     # liste des prospects (certains ont un nom de marque sans indice : Moselis, Podeliha...).
     bailleur_social = (_found(scoring_cfg.get("indices_bailleur", []), buyer_n)
-                       or _found(scoring_cfg.get("bailleurs_prospects", []), buyer_n))
+                       or _found_acheteur(scoring_cfg.get("bailleurs_prospects", []), tender.buyer or ""))
     if client_connu:
         score += 28
         flags.append("★ client connu")
@@ -253,7 +274,7 @@ def score_tender(tender: Tender, scoring_cfg: dict) -> Tender:
     #     tranche ensuite (il reclasse en hors_cible si c'est vraiment hors sujet).
     #     Objectif : ne RATER AUCUN marche de ces bailleurs par un filtre trop brutal.
     seuil_a = scoring_cfg.get("seuil_a_regarder", 28)
-    if _found(scoring_cfg.get("bailleurs_surveillance", []), buyer_n):
+    if _found_acheteur(scoring_cfg.get("bailleurs_surveillance", []), tender.buyer or ""):
         flags.append("🔎 surveillance renforcee")
         excluded = False
         if score < seuil_a:

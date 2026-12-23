@@ -37,9 +37,10 @@ def _build_buyer_clause(names: list[str]) -> str:
     'like' exige que TOUS les mots du terme figurent dans le nom de l'acheteur
     (ordre, accents, majuscules et tirets indifferents). Bien plus precis que
     search(), qui cherche dans tout l'avis et ramene enormement de bruit."""
+    from ..scoring import nom_cle  # petits mots ignores : "opac de la savoie" -> "opac savoie"
     parts = []
     for n in names:
-        n = str(n or "").replace('"', "").strip()
+        n = nom_cle(str(n or ""))
         if n:
             parts.append(f'nomacheteur like "{n}"')
     return "(" + " or ".join(parts) + ")"

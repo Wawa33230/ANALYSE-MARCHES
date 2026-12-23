@@ -169,3 +169,16 @@ Puis vérifier `data/derniere-execution.txt` et `data/journal-envois.log`.
   restent ouvertes plusieurs semaines). Max 3 pages/acheteur, pause 0,3 s entre requêtes.
   Réglable : `scoring.aws_prospects_par_jour` (0 = désactive les prospects sur AWS).
 - Toujours invisible sans alertes e-mail : achatpublic, marchés-sécurisés, Mégalis, Maximilien.
+- **Vérification exhaustive (23/12/2026)** contre la liste officielle des **212 adhérents de la
+  Fédération des OPH** (foph.fr/carte-des-adherents : 158 OPH, 25 sociétés de coordination,
+  17 SEM + 12 hors carte). Avant : 73 non couverts (dont SEM4V, OPAC Savoie, Allier Habitat,
+  Alcéane, Meldomys, Advivo…). Après : 206/212 trouvés ; les 6 restants sont écartés exprès
+  (noms génériques « Le Point Commun », outre-mer, groupements dont les membres sont cherchés).
+- **Petits mots ignorés** dans les noms d'acheteurs (`scoring.nom_cle` : de, la, et, &…) pour
+  la clause BOAMP ET le scoring (`_found_acheteur`) : « OPAC de la Savoie » == « OPAC SAVOIE »
+  (avant : OPAC SAVOIE n'était pas reconnu client connu).
+- SEM4V en `bailleurs_surveillance` (AWS chaque jour). Roulement AWS : 60 prospects/jour
+  (≈290 prospects → cycle de 5 jours).
+- Pas de liste nominative dans les données publiques RPLS (anonymisées) : la source de
+  référence pour les OPH est l'annuaire FOPH. Les ESH (≈170) n'ont pas d'annuaire ouvert
+  équivalent : couverts via les noms réels d'acheteurs BOAMP.

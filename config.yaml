@@ -569,6 +569,7 @@ scoring:
     - odhac
     - incite
     - mesolia
+    - sem4v              # marche cible rate en 2026 (publie hors BOAMP)
 
   # --- BAILLEURS PROSPECTS (tous les OPH / bailleurs sociaux similaires, France) ---
   #  Meme profil que tes clients historiques : offices departementaux et bailleurs
@@ -819,6 +820,80 @@ scoring:
     # -- Corse --
     - oph pays ajaccien
     - habitat haute corse
+    # -- Complements : adherents officiels de la Federation des OPH (foph.fr, dec. 2026)
+    #    absents de la liste ci-dessus (verification exhaustive des 212 adherents) --
+    - allier habitat
+    - oph hautes alpes
+    - domitia habitat
+    - provence metropole logement
+    - oph angoumois
+    - oph rochelle
+    - rochefort habitat ocean
+    - egletons habitat
+    - oph corse
+    - chartres habitat
+    - douarnenez habitat
+    - oph quimper
+    - oph 31
+    - gers habitat
+    - beziers mediterranee habitat
+    - ophac 36
+    - advivo
+    - grand dole habitat
+    - oph 43
+    - silene
+    - meldomys
+    - omh grand nancy
+    - grand nancy habitat
+    - toul habitat
+    - oph luneville
+    - partenord
+    - fourmies habitat
+    - oise habitat
+    - terre opale habitat
+    - habitats haute alsace
+    - deux fleuves rhone habitat
+    - alceane
+    - amsom habitat
+    - oph castres
+    - toulon habitat mediterranee
+    - epinal habitat
+    - colombes habitat
+    - oph aulnay sous bois
+    - val oise habitat
+    - valdevy
+    - yuti
+    - metz habitat
+    - socaconam
+    - semivim
+    - loge gbm
+    - urbavileo
+    - assemblia
+    # societes de coordination (groupements d'OPH : achats groupes possibles)
+    - amplitudes
+    - vivre habiter normandie
+    - immobiliere terres ocean
+    - habitat des territoires
+    - idelians
+    - societe coordination drome
+    - olea habitat
+    - altemed
+    - scerea
+    - habiter lot garonne
+    - plurihabitat
+    - rhenalia
+    - habitat reuni
+    - syneo
+    - hasso
+    - alliance office habitat
+    - estoria
+    - habitat lorrain
+    # noms ecrits colles sur certains avis
+    - grandlyon habitat
+    - logemloiret
+    - xlhabitat
+    - semise
+    - nogent habitat
 
   # --- Seuils de categorisation (sur le score final, de 0 a 100) ---
   seuil_prioritaire: 55      # >= 55  => CIBLE PRIORITAIRE (vert)

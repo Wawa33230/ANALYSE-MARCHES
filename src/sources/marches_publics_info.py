@@ -81,7 +81,7 @@ def _surveillance_buyers(config) -> list[str]:
     return [str(b).strip() for b in (sc.get("bailleurs_surveillance", []) or []) if str(b).strip()]
 
 
-AWS_PROSPECTS_PAR_JOUR = 45   # nb de bailleurs prospects interroges par nom chaque jour
+AWS_PROSPECTS_PAR_JOUR = 60   # nb de bailleurs prospects interroges par nom chaque jour
 MAX_PAGES_ACHETEUR = 3        # un bailleur a rarement plus de 3 pages d'avis en cours
 PAUSE_ACHETEUR = 0.3          # secondes entre deux requetes (ne pas surcharger AWS)
 
